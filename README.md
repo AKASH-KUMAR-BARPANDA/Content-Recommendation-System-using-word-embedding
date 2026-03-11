@@ -1,4 +1,4 @@
-#  YouTube Video Recommender
+#  Content Recommendation System using word embedding
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -32,7 +32,7 @@ A content-based video recommendation system that uses **custom NLP algorithms** 
 ##  Project Architecture
 
 ```
-youtube/
+Content Recommendation System/
 ├── algor/                    # 🧠 Core Recommendation Algorithms (Developer)
 │   ├── tokenization.py       # Text tokenization & vocabulary building
 │   ├── word2vecmodel.py      # Word2Vec neural network (PyTorch)
