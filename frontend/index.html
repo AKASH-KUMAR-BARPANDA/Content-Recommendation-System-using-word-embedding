@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="YouTube Video Recommender — Browse, search and discover videos powered by AI-driven recommendation algorithms." />
+    <title>Browse — Video Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-dot"></div>
+        <span class="logo-text">Browse</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="home" id="nav-home">
+          <i class="fa-solid fa-house"></i><span>Home</span>
+        </a>
+        <a href="#" class="nav-item" data-page="popular" id="nav-popular">
+          <i class="fa-solid fa-fire"></i><span>Popular</span>
+        </a>
+        <a href="#" class="nav-item" data-page="categories" id="nav-categories">
+          <i class="fa-solid fa-grid-2"></i><span>Categories</span>
+        </a>
+        <a href="#" class="nav-item" data-page="favorites" id="nav-favorites">
+          <i class="fa-solid fa-heart"></i><span>Favorites</span>
+        </a>
+        <a href="#" class="nav-item" data-page="your-videos" id="nav-your-videos">
+          <i class="fa-solid fa-film"></i><span>Your videos</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-section-label">SUBSCRIPTIONS</div>
+      <div class="subscriptions-list" id="subscriptions-list">
+        <a href="#" class="sub-item">
+          <div class="sub-avatar" style="background:#e57373"></div>
+          <span>Yoga with Kim</span>
+        </a>
+        <a href="#" class="sub-item">
+          <div class="sub-avatar" style="background:#64b5f6"></div>
+          <span>Books Review</span>
+        </a>
+        <a href="#" class="sub-item">
+          <div class="sub-avatar" style="background:#81c784"></div>
+          <span>Brittany Bathgate</span>
+        </a>
+        <a href="#" class="sub-item">
+          <div class="sub-avatar" style="background:#ffb74d"></div>
+          <span>Ginger Dog</span>
+        </a>
+        <a href="#" class="sub-item">
+          <div class="sub-avatar" style="background:#ba68c8"></div>
+          <span>Asian Recipies</span>
+        </a>
+      </div>
+
+      <!-- Premium card removed via update -->
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content" id="main-content">
+      <!-- ── HEADER ── -->
+      <header class="top-header" id="top-header">
+        <div class="search-bar" id="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon" id="search-icon-btn" style="cursor: pointer;" title="Search"></i>
+          <input type="text" placeholder="Search" id="search-input" autocomplete="off" />
+        </div>
+        <div class="header-actions">
+          <button class="btn-add-video" id="btn-add-video">ADD VIDEO</button>
+          <div class="user-profile" id="user-profile">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <span class="user-name">User</span>
+            <i class="fa-solid fa-chevron-down user-chevron"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── SEARCH RESULTS (hidden by default) ── -->
+      <section class="search-results-section hidden" id="search-results-section">
+        <h2 class="section-title">Search Results</h2>
+        <div class="video-grid" id="search-results-grid"></div>
+        <button class="btn-back-home" id="btn-back-home">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </button>
+      </section>
+
+      <!-- ── HOME SECTION ── -->
+      <section class="home-section" id="home-section">
+        <!-- Featured Videos -->
+        <div class="featured-grid" id="featured-grid">
+          <div class="featured-card featured-large" onclick="window.playVideoInline('https://www.youtube.com/watch?v=bP9gMpl1gyQ', 'Morning training: relaxation and consciousness')">
+            <img src="public/images/featured_meditation.png" alt="Morning training" loading="lazy" />
+            <div class="featured-overlay">
+              <div class="featured-tags">
+                <span class="tag tag-green">HEALTHCARE</span>
+                <span class="tag tag-green">SPORTS</span>
+              </div>
+              <div class="featured-actions">
+                <button class="icon-btn"><i class="fa-solid fa-heart"></i></button>
+                <button class="icon-btn"><i class="fa-solid fa-share-nodes"></i></button>
+              </div>
+              <span class="duration-badge">25:14</span>
+            </div>
+            <div class="featured-info">
+              <div class="channel-avatar" style="background:#e57373"></div>
+              <div>
+                <h3>Morning training: relaxation and consciousness</h3>
+                <p class="channel-name">YOGA WITH KIM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-card" onclick="window.playVideoInline('https://www.youtube.com/watch?v=k_jA_Y_eD94', 'Sunrise in the Zoo')">
+            <img src="public/images/featured_zebras.png" alt="Sunrise in the Zoo" loading="lazy" />
+            <div class="featured-overlay">
+              <span class="duration-badge">5:49</span>
+            </div>
+            <div class="featured-info">
+              <div class="channel-avatar" style="background:#81c784"></div>
+              <div>
+                <h3>Sunrise in the Zoo</h3>
+                <p class="channel-name">PLANET EARTH</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <h2 class="section-title">Explore by categories</h2>
+        <div class="categories-row" id="categories-row">
+          <button class="category-pill" data-category="healthcare"><i class="fa-solid fa-heart-pulse"></i> HEALTHCARE</button>
+          <button class="category-pill" data-category="education"><i class="fa-solid fa-graduation-cap"></i> EDUCATION</button>
+          <button class="category-pill" data-category="sports"><i class="fa-solid fa-basketball"></i> SPORTS</button>
+          <button class="category-pill" data-category="classes"><i class="fa-solid fa-chalkboard-user"></i> CLASSES</button>
+          <button class="category-pill" data-category="nature"><i class="fa-solid fa-leaf"></i> NATURE</button>
+          <button class="category-pill" data-category="cooking"><i class="fa-solid fa-utensils"></i> COOKING</button>
+          <button class="category-pill" data-category="fashion"><i class="fa-solid fa-shirt"></i> FASHION</button>
+          <button class="category-pill" data-category="animals"><i class="fa-solid fa-paw"></i> ANIMALS</button>
+        </div>
+
+        <!-- Videos to try -->
+        <h2 class="section-title">Videos to try</h2>
+        <div class="video-grid" id="video-grid">
+          <!-- Placeholder cards (replaced by API data when available) -->
+          <div class="video-card" onclick="window.playVideoInline('https://www.youtube.com/watch?v=S2XztRzH-yI', 'End Of Lockdown & A Gallery Trip')">
+            <div class="video-thumb">
+              <img src="public/images/video_mountains.png" alt="End of Lockdown" loading="lazy" />
+              <span class="duration-badge">34:11</span>
+            </div>
+            <div class="video-info">
+              <div class="channel-avatar small" style="background:#81c784"></div>
+              <div>
+                <h4>End Of Lockdown & A Gallery Trip</h4>
+                <p class="channel-name">BRITTANY BATHGATE</p>
+              </div>
+            </div>
+          </div>
+          <div class="video-card" onclick="window.playVideoInline('https://www.youtube.com/watch?v=vzjWIX2kQn4', 'Iceland: To the End of the World')">
+            <div class="video-thumb">
+              <img src="public/images/video_iceland.png" alt="Iceland" loading="lazy" />
+              <span class="duration-badge">55:56</span>
+            </div>
+            <div class="video-info">
+              <div class="channel-avatar small" style="background:#64b5f6"></div>
+              <div>
+                <h4>Iceland: To the End of the World</h4>
+                <p class="channel-name">GEORGE MAY</p>
+              </div>
+            </div>
+          </div>
+          <div class="video-card" onclick="window.playVideoInline('https://www.youtube.com/watch?v=hO1B24V0GCE', 'Best Christmas Cake Recipe')">
+            <div class="video-thumb">
+              <img src="public/images/video_cake.png" alt="Christmas Cake" loading="lazy" />
+              <span class="duration-badge">22:16</span>
+            </div>
+            <div class="video-info">
+              <div class="channel-avatar small" style="background:#ffb74d"></div>
+              <div>
+                <h4>Best Christmas Cake Recipe</h4>
+                <p class="channel-name">COOKING CHANNEL</p>
+              </div>
+            </div>
+          </div>
+          <div class="video-card" onclick="window.playVideoInline('https://www.youtube.com/watch?v=Xh3h5A9pT88', 'Third wave in coffee industry')">
+            <div class="video-thumb">
+              <img src="public/images/video_coffee.png" alt="Coffee Industry" loading="lazy" />
+              <span class="duration-badge">8:19</span>
+            </div>
+            <div class="video-info">
+              <div class="channel-avatar small" style="background:#ba68c8"></div>
+              <div>
+                <h4>Third wave in coffee industry</h4>
+                <p class="channel-name">NYC ADVISOR</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Videos from API -->
+        <h2 class="section-title api-videos-title hidden" id="api-videos-title">Videos from Library</h2>
+        <div class="video-grid" id="api-video-grid"></div>
+      </section>
+    </main>
+
+    <!-- ── ADD VIDEO MODAL ── -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+      <div class="modal" id="upload-modal">
+        <div class="modal-header">
+          <h2>Add New Video</h2>
+          <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="upload-form" autocomplete="off">
+          <div class="form-group">
+            <label for="video-title">Video Title</label>
+            <input type="text" id="video-title" placeholder="Enter video title" required />
+          </div>
+          <div class="form-group">
+            <label for="video-thumbnail">Thumbnail URL</label>
+            <input type="url" id="video-thumbnail" placeholder="https://example.com/thumb.jpg" required />
+          </div>
+          <div class="form-group">
+            <label for="video-url">Video URL</label>
+            <input type="url" id="video-url" placeholder="https://youtube.com/watch?v=..." required />
+          </div>
+          <div class="form-group">
+            <label for="video-duration">Duration (minutes)</label>
+            <input type="number" id="video-duration" step="0.01" min="0" placeholder="10.5" required />
+          </div>
+          <button type="submit" class="btn-submit" id="btn-submit-video">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Upload Video
+          </button>
+        </form>
+        <div class="upload-status hidden" id="upload-status"></div>
+      </div>
+    </div>
+
+    <!-- ── VIDEO PLAYER MODAL ── -->
+    <div class="modal-overlay hidden" id="video-player-overlay">
+      <div class="modal" id="video-player-modal" style="max-width: 800px; width: 95%; padding: 0; overflow: hidden; background: #000;">
+        <div class="modal-header" style="padding: 16px 20px; margin-bottom: 0; background: var(--bg-modal); border-bottom: 1px solid var(--border-color);">
+          <h2 id="video-player-title" style="font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Now Playing</h2>
+          <button class="modal-close" id="video-player-close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+          <iframe id="video-player-iframe" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOAST NOTIFICATION ── -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script defer src="src/main.js"></script>
+  </body>
+</html>
